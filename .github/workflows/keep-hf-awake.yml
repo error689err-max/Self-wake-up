@@ -12,15 +12,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
-      - name: Install Playwright and Chromium
+      - name: Install Playwright and Visit Space
         run: |
-          npm install --no-save playwright
+          npm init -y
+          npm install playwright
           npx playwright install --with-deps chromium
-
-      - name: Visit Hugging Face Space
-        run: |
           node -e "
           const { chromium } = require('playwright');
           (async () => {

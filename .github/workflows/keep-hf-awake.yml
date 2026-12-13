@@ -14,8 +14,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Playwright Chromium
-        run: npx playwright install chromium
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
 
       - name: Visit Hugging Face Space
         run: |

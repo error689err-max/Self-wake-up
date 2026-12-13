@@ -2,7 +2,7 @@ name: Keep HF Space Awake
 
 on:
   schedule:
-    - cron: "0 6 * * *" # Runs once every 24 hours at 06:00 UTC
+    - cron: "17 */5 * * *" # Runs once every 24 hours at 06:00 UTC
   workflow_dispatch: # Allows manual testing
 
 jobs:

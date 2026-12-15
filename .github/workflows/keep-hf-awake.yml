@@ -1,8 +1,9 @@
 name: Keep HF Space Awake
 
 on:
-  schedule:
-    - cron: "*/30 * * * *" 
+  push:
+    paths-ignore:
+      - '.github/workflows/**'
   workflow_dispatch:
 
 jobs:

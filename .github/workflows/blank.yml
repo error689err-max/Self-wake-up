@@ -1,0 +1,35 @@
+name: Keep HF Space Awake
+
+on:
+  schedule:
+    - cron: "10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  visit-space:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright and Visit Space
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+          node -e "
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch();
+            const page = await browser.newPage();
+            const res = await page.goto('https://error689err-instance.hf.space/', {
+              waitUntil: 'networkidle',
+              timeout: 60000
+            });
+            console.log('Status:', res.status(), 'Title:', await page.title());
+            await page.waitForTimeout(5000);
+            await browser.close();
+          })();
+          "

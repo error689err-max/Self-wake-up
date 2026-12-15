@@ -2,7 +2,7 @@ name: Keep HF Space Awake
 
 on:
   schedule:
-    - cron: "17 */5 * * *"
+    - cron: "*/30 * * * *" 
   workflow_dispatch:
 
 jobs:
